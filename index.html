@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSV Join · 本地两表关联合并与差集器</title>
+<style>
+body{max-width:780px;margin:48px auto;padding:0 24px;font:16px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#1f2328}
+h1{font-size:28px;margin-bottom:8px}
+h2{font-size:20px;margin-top:32px;border-bottom:1px solid #d0d7de;padding-bottom:6px}
+a{color:#0969da}
+code,pre{background:#f6f8fa;border-radius:4px}
+code{padding:2px 5px}
+pre{padding:12px 16px;overflow-x:auto;font-size:14px}
+li{margin:6px 0}
+.lead{color:#57606a;font-size:17px}
+.buy{display:inline-block;background:#0969da;color:#fff;padding:10px 20px;border-radius:6px;text-decoration:none;font-weight:600;margin:10px 0}
+.buy:hover{background:#0757ab}
+.note{background:#dafbe1;border-left:4px solid #1a7f37;padding:10px 14px;margin:18px 0}
+.foot{color:#57606a;font-size:13px;margin-top:40px;border-top:1px solid #d0d7de;padding-top:14px}
+</style>
+</head>
+<body>
+<h1>CSV Join · 本地两表关联合并</h1>
+<p class="lead">订单表配客户表、库存表配 SKU 表、报名表配付款表，在本机按主键一键合并，还能一键找出「仅 A 表有」的漏单，数据不上传。</p>
+
+<div class="note">纯本地单文件 · 零依赖 · 零账号 · 不联网 · 不上传任何一行数据</div>
+
+<ul>
+  <li>读 <code>.csv</code> / <code>.json</code> 两份表，按主键列做 <code>inner</code> / <code>left</code> / <code>anti</code> 合并</li>
+  <li>同名列自动加 <code>_b</code> 后缀不覆盖，输出 <code>_match</code> 标记与匹配统计</li>
+  <li><code>anti</code> 模式直接列出「仅 A 表有」的漏单 / 未付款 / 未发货名单</li>
+  <li>导出合并 CSV（Excel 直开）+ Markdown 报告 + JSON 汇总</li>
+  <li>免费版单主键、A 表最多 200 行；<strong>¥29 买断</strong>解锁无限行 + 多主键组合 + 批量目录同名配对</li>
+</ul>
+
+<h2>快速试用</h2>
+<pre>python csv_join.py join --a orders.csv --b customers.csv --key 客户ID --out dist
+python csv_join.py join --a orders.csv --b paid.csv --key 订单号 --mode anti --out dist</pre>
+<p>Pro 授权码解锁多主键与批量目录配对：</p>
+<pre>python csv_join.py join --a orders.csv --b customers.csv --key 客户ID,渠道 --out dist --code 你的授权码
+set CJ_CODE=你的授权码</pre>
+<p>付款后爱发电自动发送一码一单的 Pro 授权码，长期有效。</p>
+
+<p><a class="buy" href="https://afdian.com/a/local-ai-tools?plan_id=b06a8f1401a111f2872852540083324c">¥29 买断 · 微信 / 支付宝（爱发电自动发码）</a></p>
+
+<h2>适合谁</h2>
+<ul>
+  <li>电商 / 独立站运营：订单表匹配客户信息、物流表、付款表</li>
+  <li>财务 / 对账人员：找出报名了但没付款、下单了但没发货的名单</li>
+  <li>不想用 VLOOKUP、也不想把整张客户表传上在线工具的人</li>
+</ul>
+
+<h2>隐私</h2>
+<p>全部合并与统计都在本机完成，不调用在线接口，不上传任何一行订单与客户数据。</p>
+
+<p class="foot">CSV Join · 本地工具系列 · 30/30 实测通过 · 购买支持：爱发电（微信 / 支付宝）</p>
+</body>
+</html>
